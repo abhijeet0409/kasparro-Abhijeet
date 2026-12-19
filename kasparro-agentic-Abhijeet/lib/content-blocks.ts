@@ -104,6 +104,7 @@ export const contentBlocks: Record<string, ContentBlock> = {
   },
 
   "compare-ingredients": {
+    arity: 2,
     name: "Compare Ingredients Block",
     description: "Compares ingredients between two products",
     execute: (dataA: ProductData, dataB: ProductData): string => {
@@ -119,6 +120,7 @@ export const contentBlocks: Record<string, ContentBlock> = {
   },
 
   "compare-price": {
+    arity: 2,
     name: "Compare Price Block",
     description: "Compares prices between products",
     execute: (dataA: ProductData, dataB: ProductData): string => {
@@ -134,10 +136,14 @@ export const contentBlocks: Record<string, ContentBlock> = {
   },
 }
 
-export function executeContentBlock(blockName: string, ...args: ProductData[]): unknown {
+export function executeContentBlock(blockName: string, product: ProductData, comparison?: ProductData): unknown {
   const block = contentBlocks[blockName]
   if (!block) {
     throw new Error(`Content block "${blockName}" not found`)
   }
-  return block.execute(...args)
+  if (block.arity === 2) {
+    if (!comparison) throw new Error(`Content block "${blockName}" requires a comparison product`)
+    return block.execute(product, comparison)
+  }
+  return block.execute(product)
 }
