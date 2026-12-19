@@ -101,3 +101,14 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
 
+## Build directory
+
+Run these commands from a fresh clone. The application and its lockfile are in `kasparro-agentic-Abhijeet/`, not the repository root.
+
+```sh
+cd "kasparro-agentic-Abhijeet"
+pnpm install --frozen-lockfile
+pnpm run dev
+```
+
+Use the same directory as the base for a deployment build.
