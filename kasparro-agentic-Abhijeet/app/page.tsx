@@ -379,7 +379,7 @@ export default function HomePage() {
                         <CardTitle>FAQ Page Output</CardTitle>
                         <CardDescription>Machine-readable JSON structure</CardDescription>
                       </div>
-                      {result?.outputs.faqPage && (
+                      {result && Boolean(result.outputs.faqPage) && (
                         <Button
                           variant="outline"
                           size="sm"
@@ -416,7 +416,7 @@ export default function HomePage() {
                         <CardTitle>Product Page Output</CardTitle>
                         <CardDescription>Machine-readable JSON structure</CardDescription>
                       </div>
-                      {result?.outputs.productPage && (
+                      {result && Boolean(result.outputs.productPage) && (
                         <Button
                           variant="outline"
                           size="sm"
@@ -453,7 +453,7 @@ export default function HomePage() {
                         <CardTitle>Comparison Page Output</CardTitle>
                         <CardDescription>Machine-readable JSON structure</CardDescription>
                       </div>
-                      {result?.outputs.comparisonPage && (
+                      {result && Boolean(result.outputs.comparisonPage) && (
                         <Button
                           variant="outline"
                           size="sm"

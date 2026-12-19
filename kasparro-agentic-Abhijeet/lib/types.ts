@@ -89,11 +89,15 @@ export interface AgentResult<T = unknown> {
   duration: number
 }
 
-export interface ContentBlock {
+type ContentBlockResult = string | string[] | Record<string, unknown>[]
+
+export type ContentBlock = {
   name: string
   description: string
-  execute: (data: ProductData) => string | string[] | Record<string, unknown>
-}
+} & (
+  | { arity?: 1; execute: (data: ProductData) => ContentBlockResult }
+  | { arity: 2; execute: (data: ProductData, comparison: ProductData) => ContentBlockResult }
+)
 
 export interface Template {
   name: string
